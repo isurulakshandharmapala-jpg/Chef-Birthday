@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සුභ උපන්දිනයක් වේවා! 🎉</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts and Base Styles */
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #071326 0%, #0f294a 45%, #091d36 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #ffffff;
+        }
+
+        /* Glowing Gold & Cyan Text */
+        .glow-text {
+            background: linear-gradient(90deg, #ffd700, #fff4b8, #00e5ff, #ffd700);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(15, 38, 69, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Glowing Photo Frame */
+        .photo-frame {
+            position: relative;
+            padding: 6px;
+            border-radius: 1.75rem;
+            background: linear-gradient(135deg, #ffd700, #00d4ff, #ff6b6b, #ffd700);
+            background-size: 300% 300%;
+            animation: borderGlow 6s ease infinite;
+            box-shadow: 0 0 35px rgba(0, 212, 255, 0.35), 0 0 60px rgba(255, 215, 0, 0.2);
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .photo-frame img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.04);
+        }
+
+        /* Floating Balloons */
+        .balloon-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -120px;
+            width: 48px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+            opacity: 0.75;
+            animation: floatUp linear infinite;
+            box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.25), inset 6px 6px 12px rgba(255, 255, 255, 0.35);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -36px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-4deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            50% { transform: translateY(-55vh) rotate(6deg); }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(-4deg); opacity: 0; }
+        }
+
+        /* Decorative Sparkles */
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: twinkle 2.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.4; }
+            50% { transform: scale(1.25) rotate(20deg); opacity: 1; }
+        }
+
+        /* Equalizer Soundwave Animation */
+        .eq-bar {
+            width: 4px;
+            background: linear-gradient(to top, #00e5ff, #ffd700);
+            border-radius: 9999px;
+            height: 6px;
+            transition: height 0.2s ease;
+        }
+
+        .playing .eq-bar:nth-child(1) { animation: bounce 0.6s ease-in-out infinite 0.0s; }
+        .playing .eq-bar:nth-child(2) { animation: bounce 0.6s ease-in-out infinite 0.15s; }
+        .playing .eq-bar:nth-child(3) { animation: bounce 0.6s ease-in-out infinite 0.3s; }
+        .playing .eq-bar:nth-child(4) { animation: bounce 0.6s ease-in-out infinite 0.1s; }
+        .playing .eq-bar:nth-child(5) { animation: bounce 0.6s ease-in-out infinite 0.25s; }
+
+        @keyframes bounce {
+            0%, 100% { height: 6px; }
+            50% { height: 24px; }
+        }
+
+        /* Interactive Birthday Cake & Candles */
+        .candle-flame {
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(circle at 50% 70%, #ffffff 0%, #ffe600 40%, #ff7b00 80%, transparent 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 14px #ffb700, 0 0 28px #ff7b00;
+            animation: flicker 0.18s infinite alternate;
+            transform-origin: center bottom;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.08, 0.94) rotate(2deg); }
+        }
+
+        .smoke-puff {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(226, 232, 240, 0.65);
+            border-radius: 50%;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke-active {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.8; transform: translate(-50%, 0) scale(0.8); }
+            100% { opacity: 0; transform: translate(-50%, -45px) scale(2.8); }
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- Background Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Floating Balloons Layer -->
+    <div class="balloon-container" id="balloonContainer" aria-hidden="true"></div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col items-center gap-8 sm:gap-10">
+
+        <!-- 1. Header & Hero Section -->
+        <header class="text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-200 text-xs sm:text-sm font-semibold tracking-wide">
+                <span>✨ විශේෂ උපන්දින සුභ පැතුමක් ✨</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight glow-text py-1">
+                සුභ උපන්දිනයක් වේවා! 🎉
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+                අද දින ඔබේ ජීවිතයේ සුන්දරම සහ සතුටුම දිනය වේවා!
+            </p>
+        </header>
+
+        <!-- 2. Photo Frame Section -->
+        <section class="relative flex justify-center items-center w-full max-w-sm sm:max-w-md">
+            <!-- Decorative Sparkles -->
+            <span class="sparkle -top-5 -left-3" style="animation-delay: 0s;">✨</span>
+            <span class="sparkle -top-4 -right-3" style="animation-delay: 0.7s;">🌟</span>
+            <span class="sparkle -bottom-4 -left-4" style="animation-delay: 1.2s;">🎈</span>
+            <span class="sparkle -bottom-4 -right-2" style="animation-delay: 0.4s;">✨</span>
+
+            <div class="photo-frame w-full">
+                <div class="relative overflow-hidden rounded-[1.45rem] bg-slate-900 aspect-[3/4] sm:aspect-[4/5]">
+                    <img 
+                        src="741082597_3727397044067410_7470344996579431576_n.jpg" 
+                        alt="උපන්දින ඡායාරූපය"
+                        class="w-full h-full object-cover object-top"
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x800/0f294a/ffd700?text=Happy+Birthday+%F0%9F%8E%89';"
+                    >
+                    <!-- Subtle bottom gradient overlay -->
+                    <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex items-end justify-center pb-3">
+                        <span class="text-amber-300 font-semibold text-sm tracking-wide drop-shadow">
+                            🎂 සුභම සුභ උපන්දිනයක්! 🎂
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Birthday Wishes Glassmorphism Card -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 text-center w-full space-y-4">
+            <div class="text-3xl">💌</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-amber-300">
+                හදවතින්ම උපන්දින සුභ පැතුම්
+            </h2>
+            <p class="text-base sm:text-lg md:text-xl leading-relaxed sm:leading-loose text-slate-100 font-medium">
+                "ඔබේ ජීවිතයේ සෑම දිනක්ම සතුටින්, සෞභාග්‍යයෙන් සහ නිරෝගී සුවයෙන් පිරී ඉතිරී යේවා! ඔබගේ සියලුම යහපත් බලාපොරොත්තු සහ සිහින ඉටු වේවායි හදවතින්ම ප්‍රාර්ථනා කරමු. හැමදාමත් සිනහවෙන්, සතුටින් ඉන්න. සුභම සුභ උපන්දිනයක්!"
+            </p>
+        </section>
+
+        <!-- 4. Built-in Birthday Song Player (Web Audio API) -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6 w-full flex flex-col items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🎵</span>
+                <h3 class="text-lg sm:text-xl font-bold text-cyan-300">උපන්දින ගීතය (Happy Birthday Song)</h3>
+            </div>
+
+            <!-- Soundwave Equalizer -->
+            <div id="equalizer" class="flex items-end justify-center gap-1.5 h-7" aria-hidden="true">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 w-full">
+                <button 
+                    id="playPauseBtn" 
+                    type="button"
+                    class="flex-1 sm:flex-none px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span id="playPauseIcon">▶️</span>
+                    <span id="playPauseText">🎵 උපන්දින ගීතය වාදනය කරන්න</span>
+                </button>
+
+                <button 
+                    id="replayBtn" 
+                    type="button"
+                    class="px-5 py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-cyan-400/30 text-cyan-200 font-semibold text-sm sm:text-base transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <span>🔄</span>
+                    <span>නැවත වාදනය</span>
+                </button>
+            </div>
+            <p id="songStatus" class="text-xs text-slate-300">ගීතය ඇසීමට ඉහත බොත්තම ඔබන්න 🎶</p>
+        </section>
+
+        <!-- 5. Interactive Birthday Cake Card -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 w-full flex flex-col items-center gap-5 text-center">
+            <h3 class="text-lg sm:text-xl font-bold text-amber-300">
+                🎂 පැතුමක් පතලා ඉටිපන්දම් නිවන්න!
+            </h3>
+            <p id="cakeMessage" class="text-sm sm:text-base text-slate-200">
+                ඉටිපන්දම් නිවීමට කේක් ගෙඩිය මත ක්ලික් (Tap) කරන්න.
+            </p>
+
+            <!-- Clickable Cake Area -->
+            <div 
+                id="cakeContainer" 
+                role="button" 
+                tabindex="0"
+                aria-label="ඉටිපන්දම් නිවීමට ක්ලික් කරන්න"
+                class="relative pt-10 pb-2 px-6 cursor-pointer select-none group transition-transform active:scale-95"
+            >
+                <!-- Candles -->
+                <div class="flex justify-center gap-5 mb-[-2px] relative z-10">
+                    <!-- Candle 1 -->
+                    <div class="relative flex flex-col items-center">
+                        <div class="smoke-puff"></div>
+                        <div class="candle-flame mb-0.5"></div>
+                        <div class="w-3 h-10 rounded-t-sm bg-gradient-to-b from-cyan-300 to-blue-500 border border-white/20"></div>
+                    </div>
+                    <!-- Candle 2 (Center) -->
+                    <div class="relative flex flex-col items-center -mt-2">
+                        <div class="smoke-puff"></div>
+                        <div class="candle-flame mb-0.5"></div>
+                        <div class="w-3 h-12 rounded-t-sm bg-gradient-to-b from-amber-200 to-yellow-500 border border-white/20"></div>
+                    </div>
+                    <!-- Candle 3 -->
+                    <div class="relative flex flex-col items-center">
+                        <div class="smoke-puff"></div>
+                        <div class="candle-flame mb-0.5"></div>
+                        <div class="w-3 h-10 rounded-t-sm bg-gradient-to-b from-pink-300 to-rose-500 border border-white/20"></div>
+                    </div>
+                </div>
+
+                <!-- Cake Top Layer -->
+                <div class="w-36 h-10 mx-auto rounded-t-2xl bg-gradient-to-r from-cyan-400 via-sky-300 to-cyan-400 border-b-4 border-white/60 shadow-inner relative">
+                    <!-- Frosting drips -->
+                    <div class="absolute -bottom-2 left-3 w-4 h-4 bg-white rounded-full"></div>
+                    <div class="absolute -bottom-2.5 left-10 w-5 h-5 bg-white rounded-full"></div>
+                    <div class="absolute -bottom-2 left-20 w-4 h-4 bg-white rounded-full"></div>
+                    <div class="absolute -bottom-2 right-3 w-4 h-4 bg-white rounded-full"></div>
+                </div>
+                <!-- Cake Bottom Layer -->
+                <div class="w-48 h-14 mx-auto rounded-t-xl rounded-b-lg bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 shadow-xl flex items-center justify-center border-t-4 border-white/80">
+                    <span class="text-slate-900 font-bold text-xs tracking-wider uppercase">Happy Birthday</span>
+                </div>
+                <!-- Cake Plate -->
+                <div class="w-56 h-3 mx-auto bg-slate-200 rounded-full shadow-lg mt-0.5"></div>
+            </div>
+
+            <button 
+                id="relightBtn" 
+                type="button" 
+                class="hidden px-4 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 text-sm font-semibold transition-all cursor-pointer"
+            >
+                🕯️ ඉටිපන්දම් නැවත දල්වන්න
+            </button>
+        </section>
+
+        <!-- 6. Launch Confetti Button -->
+        <section class="flex justify-center w-full pb-6">
+            <button 
+                id="celebrateBtn" 
+                type="button"
+                class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-white font-bold text-base sm:text-lg shadow-xl shadow-cyan-500/30 transition-all transform hover:scale-105 active:scale-95 flex items-center gap-3 cursor-pointer"
+            >
+                <span>🎉 සැමරුම ආරම්භ කරන්න</span>
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+         * 1. FLOATING BALLOONS GENERATOR
+         * ========================================================= */
+        function createBalloons() {
+            const container = document.getElementById('balloonContainer');
+            const colors = ['#00d4ff', '#ffd700', '#ff6b6b', '#a855f7', '#2dd4bf', '#fbbf24'];
+            const balloonCount = 12;
+
+            for (let i = 0; i < balloonCount; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                const color = colors[i % colors.length];
+                const left = Math.random() * 94 + 2; // 2% to 96%
+                const duration = Math.random() * 8 + 12; // 12s to 20s
+                const delay = Math.random() * 10; // 0s to 10s
+                const scale = Math.random() * 0.4 + 0.7;
+
+                balloon.style.backgroundColor = color;
+                balloon.style.left = `${left}%`;
+                balloon.style.animationDuration = `${duration}s`;
+                balloon.style.animationDelay = `${delay}s`;
+                balloon.style.transform = `scale(${scale})`;
+
+                container.appendChild(balloon);
+            }
+        }
+
+        /* =========================================================
+         * 2. CONFETTI CANVAS ANIMATION
+         * ========================================================= */
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPieces = [];
+        const confettiColors = ['#ffd700', '#00e5ff', '#ff5e7e', '#ffffff', '#38bdf8', '#a3e635'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfettiPiece(x, y, isBurst = false) {
+            return {
+                x: x ?? Math.random() * canvas.width,
+                y: y ?? -20,
+                w: Math.random() * 10 + 5,
+                h: Math.random() * 6 + 4,
+                color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                vx: isBurst ? (Math.random() - 0.5) * 14 : (Math.random() - 0.5) * 2,
+                vy: isBurst ? (Math.random() - 0.7) * 14 - 4 : Math.random() * 2.5 + 1.5,
+                rotation: Math.random() * 360,
+                rotationSpeed: (Math.random() - 0.5) * 10,
+                opacity: 1,
+                gravity: isBurst ? 0.25 : 0.02,
+                isBurst: isBurst
+            };
+        }
+
+        function launchConfettiBurst(originX = canvas.width / 2, originY = canvas.height * 0.45, count = 110) {
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push(createConfettiPiece(originX, originY, true));
+            }
+        }
+
+        // Subtle ambient falling confetti
+        for (let i = 0; i < 35; i++) {
+            const p = createConfettiPiece();
+            p.y = Math.random() * canvas.height;
+            confettiPieces.push(p);
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = confettiPieces.length - 1; i >= 0; i--) {
+                const p = confettiPieces[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.rotationSpeed;
+
+                if (p.isBurst) {
+                    p.opacity -= 0.006;
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = Math.max(0, p.opacity);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+
+                // Recycle ambient pieces or remove burst pieces
+                if (p.isBurst && (p.opacity <= 0 || p.y > canvas.height + 30)) {
+                    confettiPieces.splice(i, 1);
+                } else if (!p.isBurst && p.y > canvas.height + 20) {
+                    p.y = -20;
+                    p.x = Math.random() * canvas.width;
+                }
+            }
+
+            requestAnimationFrame(animateConfetti);
+        }
+
+        /* =========================================================
+         * 3. WEB AUDIO API - "HAPPY BIRTHDAY TO YOU" SYNTHESIZER
+         * ========================================================= */
+        let audioCtx = null;
+        let isPlaying = false;
+        let noteTimeout = null;
+        let currentNoteIndex = 0;
+
+        // Frequency map (Hz)
+        const NOTES = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+            G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25
+        };
+
+        // [Note, Duration in seconds]
+        const MELODY = [
+            // Happy birthday to you
+            ['C4', 0.3], ['C4', 0.2], ['D4', 0.5], ['C4', 0.5], ['F4', 0.5], ['E4', 0.95],
+            // Happy birthday to you
+            ['C4', 0.3], ['C4', 0.2], ['D4', 0.5], ['C4', 0.5], ['G4', 0.5], ['F4', 0.95],
+            // Happy birthday dear friend
+            ['C4', 0.3], ['C4', 0.2], ['C5', 0.5], ['A4', 0.5], ['F4', 0.5], ['E4', 0.5], ['D4', 0.9],
+            // Happy birthday to you
+            ['Bb4', 0.3], ['Bb4', 0.2], ['A4', 0.5], ['F4', 0.5], ['G4', 0.5], ['F4', 1.1]
+        ];
+
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const playPauseText = document.getElementById('playPauseText');
+        const replayBtn = document.getElementById('replayBtn');
+        const equalizer = document.getElementById('equalizer');
+        const songStatus = document.getElementById('songStatus');
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, duration) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle'; // Warm, cheerful bell-like tone
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            // Smooth attack and decay envelope
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.28, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration + 0.05);
+        }
+
+        function playNextNote() {
+            if (!isPlaying) return;
+
+            if (currentNoteIndex >= MELODY.length) {
+                // Song finished
+                currentNoteIndex = 0;
+                stopSong("🎉 ගීතය අවසන්! නැවත ඇසීමට Play ඔබන්න.");
+                return;
+            }
+
+            const [noteName, duration] = MELODY[currentNoteIndex];
+            playTone(NOTES[noteName], duration);
+            currentNoteIndex++;
+
+            noteTimeout = setTimeout(playNextNote, duration * 1000 + 60);
+        }
+
+        function startSong() {
+            try {
+                initAudio();
+                isPlaying = true;
+                equalizer.classList.add('playing');
+                playPauseIcon.textContent = '⏸️';
+                playPauseText.textContent = 'ගීතය නවත්වන්න';
+                songStatus.textContent = '🎶 "Happy Birthday to You" වාදනය වෙමින් පවතී...';
+                playNextNote();
+            } catch (err) {
+                console.error('Audio playback error:', err);
+                songStatus.textContent = 'ශබ්දය වාදනය කිරීමට නොහැකි විය.';
+            }
+        }
+
+        function stopSong(statusText = 'ගීතය නතර කරන ලදී.') {
+            isPlaying = false;
+            clearTimeout(noteTimeout);
+            equalizer.classList.remove('playing');
+            playPauseIcon.textContent = '▶️';
+            playPauseText.textContent = '🎵 උපන්දින ගීතය වාදනය කරන්න';
+            songStatus.textContent = statusText;
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                stopSong();
+            } else {
+                startSong();
+            }
+        });
+
+        replayBtn.addEventListener('click', () => {
+            clearTimeout(noteTimeout);
+            currentNoteIndex = 0;
+            startSong();
+        });
+
+        /* =========================================================
+         * 4. INTERACTIVE BIRTHDAY CAKE (BLOW OUT CANDLES)
+         * ========================================================= */
+        const cakeContainer = document.getElementById('cakeContainer');
+        const cakeMessage = document.getElementById('cakeMessage');
+        const relightBtn = document.getElementById('relightBtn');
+        let candlesLit = true;
+
+        function blowOutCandles() {
+            if (!candlesLit) return;
+            candlesLit = false;
+
+            const flames = cakeContainer.querySelectorAll('.candle-flame');
+            const smokes = cakeContainer.querySelectorAll('.smoke-puff');
+
+            flames.forEach(flame => {
+                flame.style.opacity = '0';
+                flame.style.transform = 'scale(0.2)';
+            });
+
+            smokes.forEach(smoke => {
+                smoke.classList.remove('smoke-active');
+                void smoke.offsetWidth; // trigger reflow
+                smoke.classList.add('smoke-active');
+            });
+
+            cakeMessage.innerHTML = '🎉 <span class="text-amber-300 font-bold">හරියටම හරි! ඔබගේ සියලුම යහපත් ප්‍රාර්ථනා ඉටු වේවා!</span> 🎉';
+            relightBtn.classList.remove('hidden');
+
+            // Trigger celebratory confetti burst from the cake
+            const rect = cakeContainer.getBoundingClientRect();
+            launchConfettiBurst(rect.left + rect.width / 2, rect.top + 30, 140);
+        }
+
+        function relightCandles() {
+            candlesLit = true;
+            const flames = cakeContainer.querySelectorAll('.candle-flame');
+            flames.forEach(flame => {
+                flame.style.opacity = '1';
+                flame.style.transform = 'scale(1)';
+            });
+            cakeMessage.textContent = 'ඉටිපන්දම් නිවීමට කේක් ගෙඩිය මත ක්ලික් (Tap) කරන්න.';
+            relightBtn.classList.add('hidden');
+        }
+
+        cakeContainer.addEventListener('click', blowOutCandles);
+        cakeContainer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                blowOutCandles();
+            }
+        });
+        relightBtn.addEventListener('click', relightCandles);
+
+        /* =========================================================
+         * 5. CELEBRATE BUTTON & INITIALIZATION
+         * ========================================================= */
+        document.getElementById('celebrateBtn').addEventListener('click', () => {
+            launchConfettiBurst(canvas.width * 0.3, canvas.height * 0.5, 80);
+            launchConfettiBurst(canvas.width * 0.7, canvas.height * 0.5, 80);
+        });
+
+        window.onload = function () {
+            createBalloons();
+            animateConfetti();
+        };
+    </script>
+</body>
+</html>
